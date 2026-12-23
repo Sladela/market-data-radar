@@ -3,6 +3,8 @@
 set -e; cd "$(dirname "$0")"
 if [ "$(date -u +%u)" = 1 ] || [ ! -f raw/oecd.csv ] || [ ! -d raw/facts ] || [ "$1" = all ]; then
   python3 get_markets.py; python3 get_frames.py; python3 get_facts.py
+else
+  python3 get_facts.py new  # companies added to the list since the last full download
 fi
 python3 get_reports.py
 python3 get_news.py 90
