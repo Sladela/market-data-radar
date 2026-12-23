@@ -1,3 +1,4 @@
 tools/raw/
-tools/*.json
+tools/acc.json
+tools/markets.json
 __pycache__/
