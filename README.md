@@ -13,6 +13,7 @@
 - Open 178 large companies: price now, sales and profit, headlines and the tone of the news.
 - Filter more than 3,000 companies on the US stock exchanges by growth and profit.
 - Look at the US market since 1871.
+- Read what 17 economic reports mean in simple words, what is expected and what often happens to prices.
 
 ![Page of one company](preview-company.png)
 
@@ -26,11 +27,12 @@
 | US market since 1871 | Robert Shiller, through [DataHub](https://github.com/datasets/s-and-p-500) |
 | Company accounts | [US Securities and Exchange Commission](https://www.sec.gov/edgar) |
 | News | [The GDELT Project](https://www.gdeltproject.org/): headline and link only |
+| Economic reports, last numbers and dates | BLS, BEA, Federal Reserve, US Treasury, Eurostat and ECB. Inflation forecasts: [Federal Reserve Bank of Cleveland](https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting) |
 | Prices now | [TradingView](https://www.tradingview.com/) charts |
 
 ## How it updates
 
-A program runs every day on GitHub. It reads the news, and on Mondays also the market history and the company accounts. If the new data looks wrong, the site keeps the old data. The code is in [`tools`](tools).
+A program runs every day on GitHub. It reads the news, and on Mondays also the market history and the company accounts. It updates the economic reports twice a day. If the new data looks wrong, the site keeps the old data. The code is in [`tools`](tools).
 
 ## Good to know
 
