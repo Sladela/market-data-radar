@@ -15,12 +15,17 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install pandas
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: tools/raw
           key: raw-${{ github.run_id }}
           restore-keys: raw-
       - run: bash tools/update.sh
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: tools/raw
+          key: raw-${{ github.run_id }}
       - run: |
           git config user.name "Market Data Radar"
           git config user.email "market-data-radar@users.noreply.github.com"
