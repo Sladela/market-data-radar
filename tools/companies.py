@@ -178,6 +178,28 @@ Naspers|South Africa|Technology|OTC:NPSNY|-|Naspers
 MTN Group|South Africa|Telecom|OTC:MTNOY|-|MTN
 Turkish Airlines|Türkiye|Transport|BIST:THYAO|-|Turkish Airlines
 Koç Holding|Türkiye|Industry|BIST:KCHOL|-|Koc Holding;Koç Holding
+AbbVie|United States|Health|NYSE:ABBV|ABBV|AbbVie
+Thermo Fisher Scientific|United States|Health|NYSE:TMO|TMO|Thermo Fisher
+Philip Morris International|United States|Consumer goods|NYSE:PM|PM|Philip Morris
+American Express|United States|Finance|NYSE:AXP|AXP|American Express;Amex*
+T-Mobile US|United States|Telecom|NASDAQ:TMUS|TMUS|T-Mobile
+RTX (Raytheon)|United States|Industry|NYSE:RTX|RTX|RTX Corp;Raytheon;Pratt & Whitney
+GE Vernova|United States|Energy|NYSE:GEV|GEV|GE Vernova
+Applied Materials|United States|Technology|NASDAQ:AMAT|AMAT|Applied Materials
+ServiceNow|United States|Technology|NYSE:NOW|NOW|ServiceNow
+Union Pacific|United States|Transport|NYSE:UNP|UNP|Union Pacific
+ICBC|China|Finance|OTC:IDCBY|-|Industrial and Commercial Bank of China;China's ICBC
+China Construction Bank|China|Finance|OTC:CICHY|-|China Construction Bank
+Hermès|France|Consumer goods|OTC:HESAY|-|Hermès;Hermes International
+Schneider Electric|France|Industry|OTC:SBGSY|-|Schneider Electric
+Air Liquide|France|Materials|OTC:AIQUY|-|Air Liquide
+Deutsche Telekom|Germany|Telecom|OTC:DTEGY|-|Deutsche Telekom
+ABB|Switzerland|Industry|OTC:ABBNY|-|ABB
+Sumitomo Mitsui|Japan|Finance|NYSE:SMFG|SMFG|Sumitomo Mitsui;SMBC
+Hitachi|Japan|Industry|OTC:HTHIY|-|Hitachi
+AB InBev|Belgium|Food and drink|NYSE:BUD|BUD|AB InBev;Anheuser-Busch
+ICICI Bank|India|Finance|NYSE:IBN|-|ICICI Bank
+Toronto-Dominion Bank|Canada|Finance|TSX:TD|TD|Toronto-Dominion;TD Bank
 '''
 C=[]
 for l in RAW.strip().split('\n'):

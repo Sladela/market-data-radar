@@ -5,7 +5,7 @@ W=lambda n,o:json.dump(o,open(f'../data/{n}.json','w'),separators=(',',':'),ensu
 # ---- news
 TOP=[('Results',r'earnings|revenue|quarter|profits?|results|guidance|forecast|sales (rise|fall|jump|drop)|dividend|buyback'),('Share price',r'shares?|stocks?|price target|analysts?|rating|upgrade|downgrade|nasdaq|market cap|rall(y|ies)|bull|bear\b'),('Deals',r'acqui\w+|merger|merge|takeover|buyout|stake|joint venture|partner(s|ship)?|invests?|investment|deal\b|ipo\b'),('Courts and rules',r'lawsuit|sues?\b|sued|court|judge|antitrust|fine[sd]?\b|regulat\w+|ftc|probe|investigat\w+|settle\w*|ban(s|ned)?\b|tariffs?|curbs|senate|commission'),('Jobs',r'layoffs?|job cuts?|cuts? (\w+ )?jobs|hiring|hires?|strike|union|workers|staff|employees'),('Products',r'launch\w*|unveil\w*|new model|release[sd]?|debut\w*|feature|update'),('Safety',r'recall\w*|crash\w*|fire|defect|outage|breach|hack\w*|security flaw|deaths?|killed|safety'),('AI',r'\bai\b|artificial intelligence|chips?\b|data cent\w+|chatbot|agents?\b'),('Bosses',r'\bceo\b|\bcfo\b|chief executive|chairman|founder|steps down|resign\w*|appoint\w*|names .* (as|to)')]
 TOP=[(n,re.compile(r'\b('+p+')',re.I)) for n,p in TOP]
-fs=sorted(glob.glob('raw/news/*.json')); last=D.datetime.strptime(os.path.basename(fs[-1])[:14],'%Y%m%d%H%M%S'); N=90; end=last.date(); day=lambda ts:(end-D.date(int(ts[:4]),int(ts[4:6]),int(ts[6:8]))).days
+fs=sorted(glob.glob('raw/news_v2/*.json')); last=D.datetime.strptime(os.path.basename(fs[-1])[:14],'%Y%m%d%H%M%S'); N=90; end=last.date(); day=lambda ts:(end-D.date(int(ts[:4]),int(ts[4:6]),int(ts[6:8]))).days
 st={}; tot=[0]*N; raw=0
 for f in fs:
     n,R=json.load(open(f)); ts=os.path.basename(f)[:14]; k=day(ts)

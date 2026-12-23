@@ -10,7 +10,7 @@
 
 - See the share prices of each country month by month, some since the 1950s. Choose own currency, after inflation, or US dollars.
 - Compare up to five markets.
-- Open 178 large companies: price now, sales and profit, headlines and the tone of the news.
+- Open 200 large companies: price now, sales and profit, headlines and the tone of the news.
 - Filter more than 3,000 companies on the US stock exchanges by growth and profit.
 - Look at the US market since 1871.
 - Read what 17 economic reports mean in simple words, what is expected and what often happens to prices.

@@ -6,5 +6,5 @@ if [ "$(date -u +%u)" = 1 ] || [ ! -f raw/oecd.csv ] || [ ! -d raw/facts ] || [ 
 fi
 python3 get_reports.py
 python3 get_news.py 90
-find raw/news -name '*.json' -mtime +100 -delete
+rm -rf raw/news; find raw/news_v2 -name '*.json' -mtime +100 -delete
 python3 markets.py > /dev/null; python3 accounts.py > /dev/null; python3 build.py; python3 check.py
