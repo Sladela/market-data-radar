@@ -7,6 +7,7 @@ else
   python3 get_facts.py new  # companies added to the list since the last full download
 fi
 python3 get_reports.py
+python3 get_events.py
 python3 get_news.py 90
 rm -rf raw/news; find raw/news_v2 -name '*.json' -mtime +100 -delete
 python3 markets.py > /dev/null; python3 accounts.py > /dev/null; python3 build.py; python3 check.py
