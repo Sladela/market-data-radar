@@ -1,11 +1,16 @@
 import json,glob,re,collections,datetime as D,statistics as S,csv,shutil,os
 from companies import C
+from relevance import ok
 NOLIVE={'TADAWUL:2222','BIST:THYAO','BIST:KCHOL'}; SKIP={i for i,c in enumerate(C) if c['tv']=='NASDAQ:WBD'}
 W=lambda n,o:json.dump(o,open(f'../data/{n}.json','w'),separators=(',',':'),ensure_ascii=False)
 # ---- news
 TOP=[('Results',r'earnings|revenue|quarter|profits?|results|guidance|forecast|sales (rise|fall|jump|drop)|dividend|buyback'),('Share price',r'shares?|stocks?|price target|analysts?|rating|upgrade|downgrade|nasdaq|market cap|rall(y|ies)|bull|bear\b'),('Deals',r'acqui\w+|merger|merge|takeover|buyout|stake|joint venture|partner(s|ship)?|invests?|investment|deal\b|ipo\b'),('Courts and rules',r'lawsuit|sues?\b|sued|court|judge|antitrust|fine[sd]?\b|regulat\w+|ftc|probe|investigat\w+|settle\w*|ban(s|ned)?\b|tariffs?|curbs|senate|commission'),('Jobs',r'layoffs?|job cuts?|cuts? (\w+ )?jobs|hiring|hires?|strike|union|workers|staff|employees'),('Products',r'launch\w*|unveil\w*|new model|release[sd]?|debut\w*|feature|update'),('Safety',r'recall\w*|crash\w*|fire|defect|outage|breach|hack\w*|security flaw|deaths?|killed|safety'),('AI',r'\bai\b|artificial intelligence|chips?\b|data cent\w+|chatbot|agents?\b'),('Bosses',r'\bceo\b|\bcfo\b|chief executive|chairman|founder|steps down|resign\w*|appoint\w*|names .* (as|to)')]
 TOP=[(n,re.compile(r'\b('+p+')',re.I)) for n,p in TOP]
 fs=sorted(glob.glob('raw/news_v2/*.json')); last=D.datetime.strptime(os.path.basename(fs[-1])[:14],'%Y%m%d%H%M%S'); N=90; end=last.date(); day=lambda ts:(end-D.date(int(ts[:4]),int(ts[4:6]),int(ts[6:8]))).days
+# sites of one network that publish the same text count as one; the link goes to the best known site
+def site(dm,u): return '(network)' if re.search(r'/news/\d{8,}/',u) else '.'.join(dm.split('.')[-2:]) if not re.search(r'\.(co|com|net|org)\.\w\w$',dm) else dm
+KNOWN=re.compile(r'(^|\.)(reuters|apnews|cnbc|bloomberg|marketwatch|ft|wsj|bbc|theguardian|nytimes|washingtonpost|economist|barrons|forbes|fortune|businessinsider|cnn|nbcnews|cbsnews|abcnews|npr|axios|politico|yahoo|investing|investors|kitco|seekingalpha|thestreet|morningstar|spglobal|nikkei|scmp|cnbctv18|economictimes|livemint|business-standard|moneycontrol|thehindubusinessline|financialpost|theglobeandmail|smh|afr|abc|rte|irishtimes|independent|telegraph|euronews|dw|france24|aljazeera|theverge|techcrunch|arstechnica|autonews|electrek|variety|hollywoodreporter|supplychaindive|retaildive|globenewswire|prnewswire|businesswire)\.',re.I)
+def rank(u,dm): return 2 if KNOWN.search(dm) else 0 if '(network)'==site(dm,u) else 1
 st={}; tot=[0]*N; raw=0
 for f in fs:
     n,R=json.load(open(f)); ts=os.path.basename(f)[:14]; k=day(ts)
@@ -14,12 +19,15 @@ for f in fs:
     for ts,t,u,dm,tone,hit in R:
         hit=[h for h in hit if h not in SKIP]
         if not hit: continue
+        if not ok(t,[C[h]['n'] for h in hit],[C[h]['s'] for h in hit]): continue
         raw+=1; t=re.sub(r'\s+',' ',t); base=re.split(r'\s+[|–—-]\s+(?=[^|–—-]{2,45}$)',t)[0] if len(t)>45 else t
         key=re.sub(r'[^a-z0-9]','',base.lower())[:70]
         if len(key)<12: continue
         x=st.get(key)
-        if x is None: st[key]=[ts,base,u,dm,[tone],set(hit),{dm}]
-        else: x[4].append(tone); x[5]|=set(hit); x[6].add(dm)
+        if x is None: st[key]=[ts,base,u,dm,[tone],set(hit),{site(dm,u)}]
+        else:
+            x[4].append(tone); x[5]|=set(hit); x[6].add(site(dm,u))
+            if rank(u,dm)>rank(x[2],x[3]): x[2]=u; x[3]=dm
 print('headlines',raw,'different stories',len(st),'from',end-D.timedelta(days=N-1),'to',end)
 by=collections.defaultdict(list)
 for x in st.values():
@@ -40,6 +48,27 @@ for i,c in enumerate(C):
         seen.add(id(x)); H.append([x[0][:8],x[1],x[2],x[3],round(sum(x[4])/len(x[4]),1),len(x[6])])
     news[i]=dict(n=n,t=tone,h=sorted(H,key=lambda h:h[0],reverse=True))
 W('news',news)
+# ---- every headline of the last 14 days, one file for each day: companies, and markets and economy
+MT=[('Stock markets',r'stock|wall st|dow|s&p|nasdaq|russell|ftse|dax|cac|ibex|stoxx|nikkei|topix|kospi|hang seng|csi|shanghai|sensex|nifty|asx|ipo'),('Interest rates',r'fed\b|federal reserve|ecb|bank of|reserve bank|rba|rbi|boj|boe|central bank|interest rate|rate (cut|hike|decision)|powell|warsh|hassett|lagarde|yield|treasur|bond|gilt|mortgage'),('Prices and inflation',r'inflation|cpi|ppi|pce|consumer prices'),('Growth and jobs',r'gdp|recession|growth|unemployment|jobless|jobs|payroll|retail sales|consumer|housing|home sales|economy'),('Oil, gas and metals',r'oil|crude|brent|opec|gas|gold|silver|copper'),('Currencies and bitcoin',r'dollar|euro\b|yen|yuan|bitcoin|currency|rupee|pound'),('Trade and tariffs',r'tariff|trade')]
+MT=[(n,re.compile(r'\b('+p+')',re.I)) for n,p in MT]
+def base_of(t): t=re.sub(r'\s+',' ',t); return re.split(r'\s+[|–—-]\s+(?=[^|–—-]{2,45}$)',t)[0] if len(t)>45 else t
+eco={}
+for f in sorted(glob.glob('raw/econ/*.json')):
+    if day(os.path.basename(f)[:14])>=14: continue
+    for ts,t,u,dm,tone in json.load(open(f)):
+        b=base_of(t); key=re.sub(r'[^a-z0-9]','',b.lower())[:70]
+        if len(key)<12 or key in st: continue
+        x=eco.setdefault(key,[ts,b,u,dm,[],set()]); x[4].append(tone); x[5].add(site(dm,u))
+        if rank(u,dm)>rank(x[2],x[3]): x[2]=u; x[3]=dm
+days=collections.defaultdict(lambda:[[],[]]); av=lambda q:round(sum(q)/len(q),1)
+for x in st.values():
+    if day(x[0])<14: days[x[0][:8]][0].append([x[1],x[2],x[3],av(x[4]),len(x[6]),sorted(x[5]),[j for j,(_,p) in enumerate(TOP) if p.search(x[1])]])
+for x in eco.values(): days[x[0][:8]][1].append([x[1],x[2],x[3],av(x[4]),len(x[5]),[j for j,(_,p) in enumerate(MT) if p.search(x[1])]])
+imp=lambda h:-(min(h[4],25)+4*rank(h[1],h[2]))
+shutil.rmtree('../data/news',ignore_errors=True); os.makedirs('../data/news')
+for d,(a,b) in days.items(): W('news/'+d,dict(c=sorted(a,key=imp),e=sorted(b,key=imp)))
+W('newsdays',dict(d=[[d,len(a),len(b)] for d,(a,b) in sorted(days.items(),reverse=True)],mt=[n for n,_ in MT],u=last.strftime('%Y-%m-%dT%H:%MZ')))
+print('days',[(d,len(a),len(b)) for d,(a,b) in sorted(days.items())])
 # sector tone by week
 sec=collections.defaultdict(lambda:[[0,0] for _ in range(13)])
 for x in st.values():
