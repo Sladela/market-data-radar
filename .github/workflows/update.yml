@@ -1,7 +1,8 @@
 name: Update the data
 on:
   schedule:
-    - cron: "17 * * * *"
+    # GitHub skips many of the scheduled runs, so there are four tries every hour. A try stops if the data is less than 40 minutes old.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,21 +14,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 3}
-      - uses: actions/setup-python@v5
+      - id: age
+        run: |
+          last=$(git log -1 --format=%ct --grep='^Update data$' || true)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$last" ] && [ $(( $(date +%s) - last )) -lt 2400 ]; then echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.age.outputs.go == 'yes'
+        uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install pandas
-      - uses: actions/cache/restore@v4
+      - if: steps.age.outputs.go == 'yes'
+        run: pip install pandas
+      - if: steps.age.outputs.go == 'yes'
+        uses: actions/cache/restore@v4
         with:
           path: tools/raw
           key: raw-${{ github.run_id }}
           restore-keys: raw-
-      - run: bash tools/update.sh
-      - uses: actions/cache/save@v4
-        if: always()
+      - if: steps.age.outputs.go == 'yes'
+        run: bash tools/update.sh
+      - if: always() && steps.age.outputs.go == 'yes'
+        uses: actions/cache/save@v4
         with:
           path: tools/raw
           key: raw-${{ github.run_id }}
-      - run: |
+      - if: steps.age.outputs.go == 'yes'
+        run: |
           git config user.name "Market Data Radar"
           git config user.email "market-data-radar@users.noreply.github.com"
           git add data
