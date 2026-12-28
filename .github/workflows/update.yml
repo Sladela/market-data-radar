@@ -1,7 +1,7 @@
 name: Update the data
 on:
   schedule:
-    - cron: "17 4,11,17 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 3}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install pandas
@@ -30,5 +31,13 @@ jobs:
           git config user.name "Market Data Radar"
           git config user.email "market-data-radar@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || git commit -m "Update data"
-          git push
+          git diff --cached --quiet && exit 0
+          # one commit a day: the update of this hour takes the place of the last one, so the repository stays small
+          old=$(git rev-parse HEAD)
+          if [ "$(git log -1 --format=%s)" = "Update data" ] && [ "$(git log -1 --date=format-local:%F --format=%ad)" = "$(date -u +%F)" ]; then
+            git commit -q --amend --reset-author -m "Update data"
+            git push --force-with-lease=main:$old origin HEAD:main
+          else
+            git commit -q -m "Update data"
+            git pull -q --rebase && git push
+          fi
