@@ -1,13 +1,18 @@
 # Market Data Radar
 
-**Stock markets of 72 countries, company accounts, and what the news says about companies.** Free, open data in one place.
+**Market news, events, the economy of 72 countries, the 200 largest companies of the world and the ways to invest.** Free, open data in one place.
 
 **[Open the website](https://sladela.github.io/market-data-radar/)**
 
-![Table of the world's stock markets](preview.png)
+![News page with topics, results and events](preview.png)
 
 ## What you can do
 
+- Read the news of the day by topic.
+- See what comes next: central banks, economic reports, results and closed days. After the day, the result stays.
+- See the people, economy and interest rate of each country.
+- Follow the 200 largest companies in order of value since 1 January 2027. The ones that leave the list stay at the end.
+- Compare 17 ways to invest by risk, and find the official register of your country.
 - See the share prices of each country month by month, some since the 1950s. Choose own currency, after inflation, or US dollars.
 - Compare up to five markets.
 - Open 200 large companies: price now, sales and profit, headlines and the tone of the news.
@@ -30,13 +35,15 @@
 | US market since 1871 | Robert Shiller, through [DataHub](https://github.com/datasets/s-and-p-500) |
 | Company accounts | [US Securities and Exchange Commission](https://www.sec.gov/edgar) |
 | Company calendar | [SEC](https://www.sec.gov/edgar) notices. Expected dates calculated here. Exchange days: [NYSE](https://www.nyse.com/trade/hours-calendars) and [Euronext](https://live.euronext.com/en/resources/trading-hours-holidays) |
+| People, economy and interest rates | [World Bank](https://data.worldbank.org/), CC BY 4.0, and [BIS](https://data.bis.org/topics/CBPOL) |
+| The 200 largest companies | Values from [CompaniesMarketCap](https://companiesmarketcap.com/) |
 | News | [The GDELT Project](https://www.gdeltproject.org/): headline and link only |
 | Economic reports, last numbers and dates | BLS, BEA, Federal Reserve, US Treasury, Eurostat and ECB. Inflation forecasts: [Federal Reserve Bank of Cleveland](https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting) |
 | Prices now | [TradingView](https://www.tradingview.com/) charts |
 
 ## How it updates
 
-A program runs every day on GitHub. It reads the news, and on Mondays also the market history and the company accounts. It updates the economic reports twice a day. If the new data looks wrong, the site keeps the old data. The code is in [`tools`](tools).
+A program runs every hour on GitHub. It reads the news, and on Mondays also the market history and the company accounts. It updates the economic reports twice a day, the 200 largest companies every day, and the Top 10 every week. If the new data looks wrong, the site keeps the old data. The code is in [`tools`](tools).
 
 ## Good to know
 
