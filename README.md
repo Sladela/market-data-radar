@@ -4,13 +4,13 @@
 
 **[Open the website](https://sladela.github.io/market-data-radar/)**
 
-![News page with topics, results and events](preview.png)
+![Page of one country: people, economy, results and companies](preview.png)
 
 ## What you can do
 
 - Read the news of the day by topic.
 - See what comes next: central banks, economic reports, results and closed days. After the day, the result stays.
-- See the people, economy and interest rate of each country.
+- Search a country and see everything about it: people, economy, interest rate, results, events, companies, news and stock market.
 - Follow the 200 largest companies in order of value since 1 January 2027. The ones that leave the list stay at the end.
 - Compare 17 ways to invest by risk, and find the official register of your country.
 - See the share prices of each country month by month, some since the 1950s. Choose own currency, after inflation, or US dollars.
